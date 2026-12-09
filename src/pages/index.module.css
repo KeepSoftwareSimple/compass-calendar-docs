@@ -1,65 +1,108 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
+  display: grid;
+  flex: 1;
+  place-items: center;
   position: relative;
-  overflow: hidden;
-  color: hsl(0, 0%, 95%);
-  min-height: calc(100vh - var(--ifm-navbar-height));
-  display: flex;
-  align-items: center;
-  background: linear-gradient(
-    135deg,
-    hsl(222, 35%, 18%),
-    hsl(214, 60%, 32%),
-    hsl(202, 80%, 50%)
-  );
+  isolation: isolate;
+  min-height: 32rem;
+  padding: 4rem 1rem;
+  text-align: center;
 }
 
-.heroBanner > .container {
-  width: 100%;
+.heroBanner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--compass-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--compass-border) 1px, transparent 1px);
+  background-size: 7rem 2.5rem;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
 }
 
-.heroBanner h1,
-.heroBanner p {
-  color: hsl(0, 0%, 95%);
+.heroPanel {
+  width: min(100%, 36rem);
+  padding: clamp(1.5rem, 6vw, 3rem);
+  border: 1px solid var(--compass-border);
+  border-radius: 12px;
+  background: var(--compass-panel);
+  box-shadow: 0 16px 40px var(--compass-shadow);
 }
 
-:global([data-theme="dark"]) .heroBanner {
-  background: linear-gradient(
-    135deg,
-    hsl(222, 28%, 7%) 0%,
-    hsl(218, 24%, 9%) 52%,
-    hsl(202, 100%, 20%) 100%
-  );
+.title {
+  margin-bottom: 0.75rem;
+  font-family: var(--compass-retro);
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  text-wrap: balance;
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.subtitle {
+  max-width: 32ch;
+  margin: 0 auto 1.75rem;
+  color: var(--compass-muted);
+  line-height: 1.65;
 }
 
 .buttons {
   display: flex;
-  align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
 }
 
-@media screen and (max-width: 480px) {
-  .buttons {
-    flex-direction: column;
-    width: 100%;
-    padding: 0 1.5rem;
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--compass-border-strong);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--compass-surface);
+  color: var(--compass-text);
+  font: 1.375rem/1 var(--compass-retro);
+}
+
+.button:is(:hover, :focus-visible) {
+  background: var(--compass-raised);
+  color: var(--compass-text);
+  text-decoration: none;
+}
+
+.primary {
+  border-color: var(--compass-accent);
+  border-bottom-color: var(--compass-border-strong);
+  background: var(--compass-accent);
+  color: var(--compass-on-accent);
+}
+
+.primary:is(:hover, :focus-visible) {
+  background: var(--compass-accent-hover);
+  color: var(--compass-on-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: background-color 150ms ease-out, transform 150ms ease-out;
   }
 
-  .buttons a {
+  .button:active {
+    transform: translateY(2px);
+  }
+}
+
+@media (max-width: 480px) {
+  .heroBanner {
+    min-height: 26rem;
+  }
+
+  .buttons > a {
     width: 100%;
   }
 }
