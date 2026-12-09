@@ -10,14 +10,11 @@ const languageServerTypesEsm = path.join(
 	"../esm/main.js",
 );
 
-// Import constants from central location
-const { HANDBOOK_URL } = require("./src/constants.js");
-
 /** @type {import('@docusaurus/types').Config} */
 const config = {
 	title: "Compass Docs",
 	tagline:
-		"Compass is the daily planner for minimalists. Explore the docs to understand how it works.",
+		"Compass is the keyboard calendar. Explore the docs to understand how it works.",
 	favicon: "img/favicon.ico",
 	url: "https://docs.compasscalendar.com",
 	// Set the /<baseUrl>/ pathname under which your site is served
@@ -168,10 +165,6 @@ const config = {
 								href: "https://compasscalendar.com?utm_source=docsite&utm_medium=footer",
 							},
 							{
-								label: "Handbook",
-								href: HANDBOOK_URL,
-							},
-							{
 								label: "Blog",
 								href: "https://www.compasscalendar.com/blog?utm_source=docsite&utm_medium=footer",
 							},
@@ -180,10 +173,6 @@ const config = {
 					{
 						title: "Social",
 						items: [
-							{
-								label: "Discussions",
-								href: "https://github.com/SwitchbackTech/compass/discussions",
-							},
 							{
 								label: "LinkedIn",
 								href: "https://www.linkedin.com/company/compass-calendar/",
@@ -195,7 +184,7 @@ const config = {
 						],
 					},
 				],
-				copyright: `Copyright © ${new Date().getFullYear()} Switchback Tech LLC`,
+				copyright: `Copyright © ${new Date().getFullYear()} SIMPLE SOFTWARE LLC`,
 			},
 			prism: {
 				theme: lightCodeTheme,
